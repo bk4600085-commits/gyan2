@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Company Financial Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      background: #0f172a;
+      color: white;
+    }
+
+    header {
+      padding: 20px;
+      text-align: center;
+      background: #020617;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    h1 {
+      color: #38bdf8;
+      margin: 0;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .card {
+      background: #020617;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px black;
+    }
+
+    canvas {
+      width: 100% !important;
+      height: 250px !important;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Financial Analytics Dashboard</h1>
+  <p>10-Year Company Performance</p>
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <h3>Revenue Trend</h3>
+    <canvas id="revenueChart"></canvas>
+  </div>
+
+  <div class="card">
+    <h3>Profit Trend</h3>
+    <canvas id="profitChart"></canvas>
+  </div>
+
+  <div class="card">
+    <h3>Cost Structure</h3>
+    <canvas id="costChart"></canvas>
+  </div>
+
+  <div class="card">
+    <h3>Cash Flow</h3>
+    <canvas id="cashChart"></canvas>
+  </div>
+
+</div>
+
+<script>
+window.onload = function () {
+
+const years = ['FY17','FY18','FY19','FY20','FY21','FY22','FY23','FY24','FY25','FY26'];
+
+const revenue = [200,220,250,230,210,260,300,350,380,400];
+const profit = [10,15,8,-5,-10,12,25,40,45,50];
+
+const rawMaterial = [120,130,140,135,120,150,170,200,210,220];
+const employee = [20,22,25,24,23,26,30,35,38,40];
+
+const operatingCF = [30,35,25,10,20,28,40,55,60,65];
+const investingCF = [-20,-25,-15,-10,-12,-18,-25,-30,-35,-40];
+
+// Revenue
+new Chart(document.getElementById('revenueChart'), {
+  type: 'line',
+  data: {
+    labels: years,
+    datasets: [{
+      label: 'Revenue',
+      data: revenue,
+      borderColor: '#38bdf8',
+      fill: false
+    }]
+  }
+});
+
+// Profit
+new Chart(document.getElementById('profitChart'), {
+  type: 'line',
+  data: {
+    labels: years,
+    datasets: [{
+      label: 'Profit',
+      data: profit,
+      borderColor: '#22c55e',
+      fill: false
+    }]
+  }
+});
+
+// Cost
+new Chart(document.getElementById('costChart'), {
+  type: 'bar',
+  data: {
+    labels: years,
+    datasets: [
+      {
+        label: 'Raw Material',
+        data: rawMaterial,
+        backgroundColor: '#ef4444'
+      },
+      {
+        label: 'Employee Cost',
+        data: employee,
+        backgroundColor: '#facc15'
+      }
+    ]
+  }
+});
+
+// Cash Flow
+new Chart(document.getElementById('cashChart'), {
+  type: 'bar',
+  data: {
+    labels: years,
+    datasets: [
+      {
+        label: 'Operating CF',
+        data: operatingCF,
+        backgroundColor: '#22c55e'
+      },
+      {
+        label: 'Investing CF',
+        data: investingCF,
+        backgroundColor: '#f97316'
+      }
+    ]
+  }
+});
+
+};
+</script>
+
+</body>
+</html>
